@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FPT AI IT Support Chatbot">
+    <title>Chat - FPT AI AGENT SUPPORT</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>FPT Support</h2>
+                <div class="user-info">
+                    <span class="status-indicator"></span>
+                    <span id="userEmail">Loading...</span>
+                </div>
+                <!-- New Chat Button -->
+                <button id="newChatButton" class="btn-primary"
+                    style="margin-top: 1rem; padding: 0.5rem; font-size: 0.85rem;">
+                    + New Chat
+                </button>
+            </div>
+
+            <div class="conversation-list">
+                <div class="conversation-item active">
+                    <div style="font-weight: 600;">Current Conversation</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Active now</div>
+                </div>
+            </div>
+
+            <!-- Logout Section -->
+            <div style="padding: 1rem; border-top: 1px solid var(--border-color);">
+                <button id="logoutButton" class="btn-secondary"
+                    style="width: 100%; color: var(--error-color); border-color: var(--error-color);">
+                    Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <h1>FPT AI AGENT SUPPORT</h1>
+                <div class="agent-badge" id="agentBadge">
+                    🤖 AI Assistant
+                </div>
+            </header>
+
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome message -->
+                <div class="message assistant">
+                    <div>
+                        <div class="message-content">
+                            <p>👋 Welcome to FPT Customer Support!</p>
+                            <p style="margin-top: 0.5rem;">I'm your AI assistant, I can help you with:</p>
+                            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                                <li>📚 FPT policies and procedures</li>
+                                <li>🎫 IT support tickets</li>
+                                <li>💻 IT troubleshooting</li>
+                                <li>📅 Meeting room bookings</li>
+                            </ul>
+                            <p style="margin-top: 0.5rem;">How can I assist you today?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off">
+                    <button class="send-button" id="sendButton">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- HITL Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>⚠️ Confirm Action</h3>
+            </div>
+            <div class="modal-body" id="confirmMessage">
+                Are you sure you want to proceed with this action?
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelButton">
+                    Cancel
+                </button>
+                <button class="btn-primary" id="confirmButton">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FPT Customer Support Chatbot - Multi-Agent AI System">
+    <title>Login - FPT AI AGENT SUPPORT</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box glass">
+            <div class="login-header">
+                <h1>FPT AI AGENT SUPPORT</h1>
+                <p>Multi-Agent AI Assistant</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your.name@fpt.com" required
+                        autocomplete="email">
+                    <small
+                        style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem; display: block;">
+                        Only @fpt.com email addresses are allowed
+                    </small>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Sign In
+                </button>
+
+                <div id="errorMessage" class="error-message">
+                    Invalid email domain. Please use your @fpt.com email address.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+
+            // Client-side validation
+            if (!email.endsWith('@fpt.com')) {
+                errorMessage.textContent = 'Invalid email domain. Please use your @fpt.com email address.';
+                errorMessage.classList.add('show');
+                return;
+            }
+
+            // Hide error message
+            errorMessage.classList.remove('show');
+
+            try {
+                // Call login API
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Login failed');
+                }
+
+                // Store user session
+                localStorage.setItem('user_id', data.user_id);
+                localStorage.setItem('email', data.email);
+
+                // Redirect to chat
+                window.location.href = '/chat';
+
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMessage.textContent = error.message || 'An error occurred during login';
+                errorMessage.classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>
